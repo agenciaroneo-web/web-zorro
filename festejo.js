@@ -55,16 +55,42 @@
     }
     largar();
   };
-  window.zorritos = function(){
+  window.zorritos = function(otono){ /* otono: con más hojitas */
     if (quieto) return;
     preparar();
     var chico = innerWidth < 700, n = chico ? 70 : 120, w = innerWidth, h = innerHeight;
     for (var i = 0; i < n; i++) { /* dos cañones desde abajo */
       var izq = i % 2, fuerza = az(.75, 1.25) * Math.sqrt(h) * 45, a = izq ? az(-1.45, -.95) : az(-2.19, -1.69), zorro = i % 5 < 2;
-      sumar({ que: zorro ? '🦊' : i % 5 === 2 ? 'estrella' : 'papel', x: izq ? -10 : w + 10, y: h + 10, vx: Math.cos(a) * fuerza * (chico ? .55 : 1), vy: Math.sin(a) * fuerza, g: 950, roce: .5, giro: az(0, zorro ? .6 : 6), vg: zorro ? az(-2, 2) : az(-6, 6), t: zorro ? az(28, chico ? 46 : 62) : az(8, 16), vida: az(2.4, 3.8), color: COLORES[i % 5], edad: -Math.floor(i / 20) * .07 });
+      sumar({ que: zorro ? (otono && i % 3 === 0 ? '🍂' : '🦊') : i % 5 === 2 ? 'estrella' : 'papel', x: izq ? -10 : w + 10, y: h + 10, vx: Math.cos(a) * fuerza * (chico ? .55 : 1), vy: Math.sin(a) * fuerza, g: 950, roce: .5, giro: az(0, zorro ? .6 : 6), vg: zorro ? az(-2, 2) : az(-6, 6), t: zorro ? az(28, chico ? 46 : 62) : az(8, 16), vida: az(2.4, 3.8), color: COLORES[i % 5], edad: -Math.floor(i / 20) * .07 });
     }
     for (var j = 0; j < (chico ? 16 : 34); j++) /* y otros que caen de arriba */
-      sumar({ que: j % 3 ? '🦊' : '🍂', x: az(0, w), y: -50, vy: az(220, 420), g: 190, giro: az(-.6, .6), vg: az(-1.6, 1.6), t: az(26, 50), vida: 5, edad: -az(.05, 1.4) });
+      sumar({ que: (otono ? j % 2 : j % 3) ? '🦊' : '🍂', x: az(0, w), y: -50, vy: az(220, 420), g: 190, giro: az(-.6, .6), vg: az(-1.6, 1.6), t: az(26, 50), vida: 5, edad: -az(.05, 1.4) });
     largar();
+  };
+
+  /* Trompetas de victoria, hechas acá mismo (no es una grabación). c: contexto de audio, t: cuándo empieza */
+  window.fanfarria = function(c, t){
+    var salida = c.createGain(), filtro = c.createDynamicsCompressor(); salida.gain.value = .5; salida.connect(filtro); filtro.connect(c.destination);
+    function trompeta(f, ini, dur, vol){
+      var g = c.createGain(), lp = c.createBiquadFilter(), a = t + ini, vib = c.createOscillator(), vg = c.createGain();
+      lp.type = 'lowpass'; lp.Q.value = 1.2; lp.frequency.setValueAtTime(f * 1.5, a); lp.frequency.linearRampToValueAtTime(f * 6, a + .04); lp.frequency.linearRampToValueAtTime(f * 3.2, a + dur);
+      g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(vol, a + .018); g.gain.linearRampToValueAtTime(vol * .72, a + Math.min(.09, dur * .6)); g.gain.setValueAtTime(vol * .72, a + dur * .75); g.gain.linearRampToValueAtTime(0, a + dur);
+      vib.frequency.value = 5.8; vg.gain.setValueAtTime(0, a); vg.gain.linearRampToValueAtTime(dur > .4 ? f * .007 : 0, a + dur * .6); vib.connect(vg); vib.start(a); vib.stop(a + dur);
+      [-5, 5].forEach(function(d){ var o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .97, a); o.frequency.linearRampToValueAtTime(f, a + .025); o.detune.value = d; vg.connect(o.frequency); o.connect(lp); o.start(a); o.stop(a + dur); });
+      lp.connect(g); g.connect(salida);
+    }
+    function nota(n, ini, dur, vol){ trompeta(440 * Math.pow(2, (n - 69) / 12), ini, dur, vol); }
+    /* ta-ta-ta-táa, ta-táaaa: arpegio a dos voces y acorde final */
+    [[67, 60, 0, .1], [72, 64, .12, .1], [76, 67, .24, .1], [79, 72, .36, .2], [76, 67, .6, .1]].forEach(function(x){ nota(x[0], x[2], x[3], .2); nota(x[1], x[2], x[3], .11); });
+    [[84, .17], [79, .13], [76, .12], [72, .12], [60, .1]].forEach(function(x){ nota(x[0], .74, .85, x[1]); });
+    /* campanita de "tarea cumplida" sobre el acorde */
+    [[2093, .09], [3136, .05], [4186, .03]].forEach(function(x, i){ var o = c.createOscillator(), g = c.createGain(), a = t + .76 + i * .05; o.frequency.value = x[0]; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(x[1], a + .006); g.gain.exponentialRampToValueAtTime(.0004, a + 1); o.connect(g); g.connect(salida); o.start(a); o.stop(a + 1.05); });
+    /* hojas que se mueven */
+    var n = Math.floor(c.sampleRate * .7), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), ruido = c.createBufferSource(), bp = c.createBiquadFilter(), gr = c.createGain();
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2) * (.35 + .65 * Math.abs(Math.sin(i / c.sampleRate * 34)));
+    ruido.buffer = b; bp.type = 'bandpass'; bp.frequency.value = 5200; bp.Q.value = .7; gr.gain.value = .16; ruido.connect(bp); bp.connect(gr); gr.connect(salida); ruido.start(t);
+  };
+  window.trompetas = function(){
+    try { var A = window.AudioContext || window.webkitAudioContext, c = new A(); if (c.resume) c.resume(); fanfarria(c, c.currentTime + .05); setTimeout(function(){ c.close(); }, 3000); } catch(e){}
   };
 })();

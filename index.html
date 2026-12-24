@@ -16,7 +16,7 @@
 <link rel="icon" href="img/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 <link rel="preload" as="image" type="image/webp" href="img/recorrido-hero-cel.webp" media="(max-width:900px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="img/recorrido-hero.webp" media="(min-width:900.1px)" fetchpriority="high">
 </head>
@@ -91,7 +91,7 @@
   <p class="lead"><span class="fr">Y todo esto ya viene incluido en tu cumple.</span></p>
   <p><span class="fr">Son <b>2 horas y media</b> de festejo, más 30 minutos de tolerancia.</span> <span class="fr">Bajo techo y climatizado, para jugar todo el año.</span></p>
   <div class="bloque">
-    <div class="fotos"><figure><img src="img/aljibe.jpg" loading="lazy" width="720" height="720" alt="El aljibe iluminado"><figcaption>El aljibe mágico</figcaption></figure><figure><img src="img/laberinto.jpg" loading="lazy" width="720" height="720" alt="Laberinto de tres pisos con tobogán"><figcaption>Laberinto de 3 pisos</figcaption></figure><figure><img src="img/cama-saltarina.jpg" loading="lazy" width="720" height="720" alt="Cama saltarina con cubos de goma espuma"><figcaption>Cama saltarina</figcaption></figure></div>
+    <div class="fotos"><figure><img src="img/cama-saltarina.jpg" loading="lazy" width="720" height="720" alt="Cama saltarina con cubos de goma espuma"><figcaption>Cama saltarina</figcaption></figure><figure><img src="img/laberinto.jpg" loading="lazy" width="720" height="720" alt="Laberinto de tres pisos con tobogán"><figcaption>Laberinto de 3 pisos</figcaption></figure><figure><img src="img/metegol.jpg" loading="lazy" width="720" height="720" alt="Metegol del salón"><figcaption>Metegol y arcades</figcaption></figure></div>
     <div>
       <h3>La experiencia</h3>
       <ul class="lista">
@@ -106,7 +106,7 @@
     </div>
   </div>
   <div class="bloque alreves">
-    <div class="fotos"><figure><img src="img/mesas-chicos.jpg" loading="lazy" width="720" height="720" alt="Mesas del sector de los chicos"><figcaption>Las mesas de los chicos</figcaption></figure><figure><img src="img/metegol.jpg" loading="lazy" width="720" height="720" alt="Metegol del salón"><figcaption>Metegol y arcades</figcaption></figure><figure><img src="img/maquillaje.jpg" loading="lazy" width="720" height="720" alt="Espejo iluminado y mesa de maquillaje"><figcaption>Maquillaje, para sumar</figcaption></figure></div>
+    <div class="fotos"><figure><img src="img/mesas-chicos.jpg" loading="lazy" width="720" height="720" alt="Mesas del sector de los chicos"><figcaption>Las mesas de los chicos</figcaption></figure><figure><img src="img/maquillaje.jpg" loading="lazy" width="720" height="720" alt="Espejo iluminado y mesa de maquillaje"><figcaption>Maquillaje, para sumar</figcaption></figure><figure><img src="img/aljibe.jpg" loading="lazy" width="720" height="720" alt="El aljibe iluminado"><figcaption>El aljibe mágico</figcaption></figure></div>
     <div>
       <h3>Para los chicos</h3>
       <ul class="lista">
@@ -176,7 +176,12 @@
     <span class="eyebrow">Próximamente</span>
     <h2>El merch de <span class="junto">ZORRO, NO TE LO LLEVES!</span></h2>
     <p class="lead"><span class="fr">Algo se está moviendo entre los árboles.</span></p>
-    <a class="btn btn-verde" href="https://wa.me/5491122546284?text=%C2%A1Hola!%20Av%C3%ADsenme%20cuando%20salga%20el%20merch%20de%20ZORRO%2C%20NO%20TE%20LO%20LLEVES!%20%F0%9F%A6%8A" target="_blank" rel="noopener">Avisame cuando salga</a>
+    <form class="avisame" novalidate>
+      <label for="mail-merch">Dejanos tu mail y te avisamos</label>
+      <div><input id="mail-merch" name="mail" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="tumail@ejemplo.com" required><input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="trampa"><button class="btn" type="submit">Avisame cuando salga</button></div>
+      <p class="aviso-res" role="status"></p>
+      <small>Usamos tu mail solo para esto. <a href="https://festejos.zorronotelolleves.com/privacidad/" target="_blank" rel="noopener">Privacidad</a></small>
+    </form>
   </div>
 </div></div></section>
 
@@ -193,13 +198,25 @@
     <p class="fuerte">La transformación es nuestro emblema.</p>
     <p>Gritamos al viento nuestra verdad, confiando en que quien deba, sabrá escuchar.</p>
   </div>
-  <blockquote>“Yo lo hice mi amigo y ahora es único en el mundo”<footer>El Principito</footer></blockquote>
 </div></section>
 
 <section class="oscuro cierre"><div class="wrap">
   <h2>¿Festejamos en el bosque?</h2>
   <p class="lead"><span class="fr">Elegí fecha, turno e invitados, y mirá el valor en un minuto.</span></p>
   <div class="botones"><a class="btn" href="https://festejos.zorronotelolleves.com/#calcular-web">Calculá tu festejo</a><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Triunvirato+3662,+CABA" target="_blank" rel="noopener">Cómo llegar</a></div>
+</div></section>
+<!-- Las mismas respuestas que en la landing -->
+<section id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Y si llueve o hace mucho calor?</summary><p><span class="fr">No pasa nada: el salón es cubierto y climatizado.</span> <span class="fr">El cumple se hace igual, con lluvia, viento o 38°.</span></p></details>
+    <details><summary>¿Para qué edades es?</summary><p><span class="fr">Para cumples de 1 a 12 años.</span> <span class="fr">Los juegos y las dinámicas se adaptan a la edad.</span></p></details>
+    <details><summary>¿Cuántos invitados entran?</summary><p><span class="fr">Hasta 90 personas entre chicos y adultos.</span> <span class="fr">El paquete base incluye hasta 30 chicos y 20 adultos, o 15 chicos y 35 adultos.</span> <span class="fr">Si son más, sumamos staff extra y se abona un adicional por persona.</span></p></details>
+    <details><summary>¿Puedo decorar?</summary><p><span class="fr">Sí.</span> <span class="fr">Pueden entrar hasta 3 personas 15 minutos antes para decorar, con todo armado.</span> <span class="fr">Se puede usar cinta de papel o hilo.</span> <span class="fr">Por seguridad y limpieza no se permite papel picado, confeti, glitter, serpentina, espuma ni silbatos.</span></p></details>
+    <details><summary>¿Hay momento de piñata?</summary><p><span class="fr">Sí, lo hacemos con nuestro arbusto.</span> <span class="fr">Traé caramelos o premios, los sumamos y no hace falta que consigas una piñata.</span></p></details>
+    <details><summary>¿Cómo se paga?</summary><p><span class="fr">Reservás con una seña, en efectivo o por transferencia, que además congela el precio.</span> <span class="fr">El resto se paga en efectivo: podés ir haciendo pagos parciales y el día del festejo tiene que estar todo saldado.</span> <span class="fr">Cualquier otro medio de pago tiene recargo.</span></p></details>
+    <details><summary>¿Dónde queda?</summary><p><span class="fr">En Av. Triunvirato 3662, Villa Urquiza, CABA.</span></p></details>
+  </div>
 </div></section>
 </main>
 <script>
@@ -225,13 +242,49 @@ gr.forEach(function(x){x.addEventListener('click',function(){gr.forEach(function
   d.addEventListener('click',function(e){if(e.target===d)cerrar()});
   d.addEventListener('close',cerrar);
 })();
-/* Destello antes de ir a la calculadora */
-document.querySelectorAll('a[href*="#calcular-web"]').forEach(function(a){a.addEventListener('click',function(e){
-  if(!window.destello||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
-  e.preventDefault();destello(a);setTimeout(function(){location.href=a.href},matchMedia('(prefers-reduced-motion:reduce)').matches?0:480);
-})});
+/* Calculadora: es la misma de festejos.zorronotelolleves.com, abierta acá adentro. Las consultas llegan al panel con origen "web".
+   Si no carga, el botón lleva a la landing como antes. */
+(function(){
+  var L=location.hostname==='localhost'?'http://localhost:4330':'https://festejos.zorronotelolleves.com',marco,lista=false,pedida=false,boton,espera;
+  function cargar(){
+    if(marco)return;
+    marco=document.createElement('iframe');marco.className='marco-calc';marco.title='Calculá tu festejo';marco.allow='autoplay';
+    marco.src=L+'/?web=1'+(location.search?'&'+location.search.slice(1):'');document.body.appendChild(marco);
+  }
+  function fondo(si){['.top','main','.pie'].forEach(function(x){document.querySelector(x).inert=si});document.documentElement.classList.toggle('con-calc',si)}
+  function mostrar(){clearTimeout(espera);pedida=false;marco.classList.add('abierto');fondo(true);marco.contentWindow.postMessage({zorro:'abrir'},L);marco.focus()}
+  addEventListener('message',function(e){
+    if(!marco||e.origin!==L||e.source!==marco.contentWindow||!e.data)return;
+    if(e.data.zorro==='lista'){lista=true;if(pedida)mostrar()}
+    if(e.data.zorro==='cerrada'){marco.classList.remove('abierto');fondo(false);if(boton)boton.focus({preventScroll:true})}
+    if(e.data.zorro==='whatsapp'&&String(e.data.url).indexOf('https://api.whatsapp.com/send?phone=5491122546284&')===0)location.href=e.data.url;
+  });
+  document.querySelectorAll('a[href*="#calcular-web"]').forEach(function(a){
+    ['pointerenter','touchstart','focus'].forEach(function(t){a.addEventListener(t,cargar,{once:true,passive:true})});
+    a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+      e.preventDefault();boton=a;cargar();if(window.destello)destello(a);
+      document.querySelectorAll('video').forEach(function(v){if(!v.muted)v.pause()});
+      if(lista)mostrar();else{pedida=true;clearTimeout(espera);espera=setTimeout(function(){location.href=a.href},8000)}
+    });
+  });
+  addEventListener('load',function(){setTimeout(cargar,3500)}); /* queda lista de antemano, sin frenar la página */
+})();
+/* Mail del merch: se guarda en la planilla del panel (hoja "Avisos merch") */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbyhFKX--XpE90zW4sXM88_fvqzuumQpwyzI_1HBSdcT36Oo4IiwWvxnovbSdAoAfshT/exec';
+  var f=document.querySelector('.avisame'),res=f.querySelector('.aviso-res'),b=f.querySelector('button');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var m=f.elements.mail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){res.textContent='Fijate que el mail esté completo.';f.elements.mail.focus();return}
+    b.disabled=true;res.textContent='Guardando…';
+    (location.hostname==='localhost'?Promise.resolve({json:function(){return{ok:true}}}):fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'aviso_merch',mail:m,web:f.elements.web.value})})) /* en la compu no se guarda */
+      .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;f.classList.add('listo');res.textContent='¡Listo! Te avisamos apenas salga 🦊';if(window.zorritos)zorritos(true)})
+      .catch(function(){b.disabled=false;res.textContent='No se pudo guardar. Probá de nuevo en un ratito.'});
+  });
+})();
 </script>
-<script src="festejo.js"></script>
+<script src="festejo.js?v=2"></script>
 <script src="resenas.js"></script>
 <footer class="pie"><div class="wrap">
   <img src="img/logo.svg" alt="ZORRO, NO TE LO LLEVES!">
