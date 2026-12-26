@@ -257,7 +257,7 @@ gr.forEach(function(x){x.addEventListener('click',function(){gr.forEach(function
     if(!marco||e.origin!==L||e.source!==marco.contentWindow||!e.data)return;
     if(e.data.zorro==='lista'){lista=true;if(pedida)mostrar()}
     if(e.data.zorro==='cerrada'){marco.classList.remove('abierto');fondo(false);if(boton)boton.focus({preventScroll:true})}
-    if(e.data.zorro==='whatsapp'&&String(e.data.url).indexOf('https://api.whatsapp.com/send?phone=5491122546284&')===0)location.href=e.data.url;
+    if(e.data.zorro==='whatsapp'&&/^(whatsapp:\/\/send|https:\/\/api\.whatsapp\.com\/send)\?phone=5491122546284&/.test(e.data.url))location.href=e.data.url;
   });
   document.querySelectorAll('a[href*="#calcular-web"]').forEach(function(a){
     ['pointerenter','touchstart','focus'].forEach(function(t){a.addEventListener(t,cargar,{once:true,passive:true})});
