@@ -29,3 +29,6 @@ html:not(.reyes) .solo-reyes{display:none}
 @keyframes pata{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
 @media(max-width:900px){.reyes-grid{grid-template-columns:1fr;padding:34px 24px 0;gap:20px;text-align:center}.reyes-caja{margin-bottom:48px;border-radius:24px}.guia{width:54px;right:14px;top:14px}.zapato{height:260px;max-width:290px}.zapato img{width:80px;left:34px;bottom:50px}.camino{height:165px}.reyes-txt .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.reyes-caja *,.franja-reyes b{animation:none!important}.zapato img{transform:translateX(var(--x)) rotate(var(--g))}}
+
+.zapato .caja{width:112px;left:34px;border-radius:5px;box-shadow:1px 1px 0 #4a241a,3px 3px 0 #42200f,5px 5px 0 #32160d,0 10px 18px rgba(0,0,0,.4)}
+@media(max-width:900px){.zapato .caja{width:96px;left:29px}}

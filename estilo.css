@@ -241,3 +241,10 @@ p b,li b{font-weight:800}
 .yt i{position:absolute;left:18px;bottom:18px;width:66px;height:66px;border-radius:50%;background:var(--naranja-cta);color:#fff;font:24px/66px var(--texto);text-align:center;padding-left:4px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .yt figcaption{margin-top:12px;text-align:center}.yt figcaption b{display:block;font:800 21px/1.2 var(--titulos)}
 @media(max-width:700px){.yts{grid-template-columns:1fr}}
+
+/* Caja del mazo al centro, con las cartas en abanico atrás */
+.abanico .carta{--x:calc(var(--lado)*49%);width:160px;margin:-138px 0 0 -80px}
+.abanico .caja{position:absolute;left:50%;top:50%;width:200px;height:auto;margin:-172px 0 0 -100px;z-index:4;border-radius:7px;box-shadow:1px 1px 0 #4a241a,3px 3px 0 #42200f,5px 5px 0 #3a1b10,7px 7px 0 #32160d,14px 24px 34px rgba(70,30,5,.45);animation:caja-flota 5s ease-in-out infinite}
+@keyframes caja-flota{0%,100%{transform:rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@media(max-width:900px){.abanico .carta{--x:calc(var(--lado)*51%);width:100px;margin:-86px 0 0 -50px}.abanico .caja{width:132px;margin:-116px 0 0 -66px}}
+@media(prefers-reduced-motion:reduce){.abanico .caja{animation:none}}
