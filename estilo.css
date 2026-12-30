@@ -233,3 +233,11 @@ p b,li b{font-weight:800}
 @media(max-width:900px){.trae{grid-template-columns:1fr}.mundo{margin-top:44px;padding-top:40px}.llevar{flex-direction:column;align-items:stretch;text-align:center}}
 @media(max-width:560px){.mano{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:340px;margin:auto}.mazo .mano .carta{width:100%}.trae div{padding:18px 22px}}
 @media(prefers-reduced-motion:reduce){.mazo .mano .carta{animation:none}}
+/* videos del mazo */
+.ver-jugar{margin-top:56px}.ver-jugar h3{font-size:30px;font-weight:800;text-align:center}
+.yts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.yt{margin:0}.yt button,.yt iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:var(--radio);overflow:hidden;background:#3b1c08;cursor:pointer;box-shadow:0 12px 24px rgba(70,30,5,.28)}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.yt button:hover img{transform:scale(1.04)}
+.yt i{position:absolute;left:18px;bottom:18px;width:66px;height:66px;border-radius:50%;background:var(--naranja-cta);color:#fff;font:24px/66px var(--texto);text-align:center;padding-left:4px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.yt figcaption{margin-top:12px;text-align:center}.yt figcaption b{display:block;font:800 21px/1.2 var(--titulos)}
+@media(max-width:700px){.yts{grid-template-columns:1fr}}

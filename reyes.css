@@ -1,0 +1,31 @@
+/* Versión de Reyes. Se ve solo con la clase "reyes" en <html> (hasta el 6 de enero). Pasada la fecha se puede borrar este archivo y los bloques "solo-reyes". */
+html:not(.reyes) .solo-reyes{display:none}
+.franja-reyes{display:block;background:#2A1B55;color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:17px;line-height:1.3;padding:11px 18px}
+.franja-reyes b{display:inline-block;animation:corona 2.4s ease-in-out infinite}.franja-reyes:hover{background:#38266F}
+.reyes-caja{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(#1B1240 0%,#3A2670 52%,#8A4A86 82%,#E08A5B 100%);color:#fff;margin-bottom:64px;box-shadow:0 18px 40px rgba(50,20,60,.35)}
+.reyes-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;padding:52px 52px 0}
+.mazo .reyes-caja .lead{color:#FFE3A3}.mazo .reyes-caja .eyebrow{background:#FFD15C;color:#3A1E00}
+.reyes-txt h2{margin-bottom:.4em}
+.cielo{position:absolute;inset:0}
+.cielo i{position:absolute;width:5px;height:5px;margin-top:14px;border-radius:50%;background:#fff;animation:titila 2.4s ease-in-out var(--d) infinite}
+.guia{position:absolute;right:5%;top:20px;width:84px;overflow:visible;filter:drop-shadow(0 0 16px rgba(255,209,92,.9));animation:guia 3.2s ease-in-out infinite}
+.zapato{position:relative;height:300px;max-width:340px;width:100%;margin:0 auto}
+.zapato svg{position:absolute;left:0;bottom:0;width:100%}
+.zapato img{position:absolute;width:94px;height:auto;left:40px;bottom:58px;border-radius:7px;box-shadow:0 8px 14px rgba(0,0,0,.35);transform-origin:50% 100%;animation:asoma 3.6s ease-in-out infinite}
+.zapato img:nth-child(1){--g:-9deg;--x:-4px;animation-delay:-.6s}.zapato img:nth-child(2){--g:11deg;--x:10px;animation-delay:-1.4s}.zapato img:nth-child(3){--g:1deg;--x:3px}
+.camino{position:relative;height:230px;margin-top:-6px}
+.suelo{position:absolute;inset:auto 0 0;height:48px;background:#2B1530}
+.pinos{position:absolute;left:0;bottom:34px;width:calc(100% + 360px);height:96px;background:#2B1530;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22%23000%22%3E%3Cpath%20d%3D%22M40%2010l26%2040H52l22%2034H6l22-34H14z%22%2F%3E%3Cpath%20d%3D%22M130%2040l18%2028h-9l15%2024h-48l15-24h-9z%22%2F%3E%3Cpath%20d%3D%22M215%200l30%2046h-15l25%2040h-80l25-40h-15z%22%2F%3E%3Cpath%20d%3D%22M310%2030l22%2034h-11l18%2028h-58l18-28h-11z%22%2F%3E%3Cpath%20d%3D%22M0%2084h360v36H0z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x 0 100%/360px 120px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22%23000%22%3E%3Cpath%20d%3D%22M40%2010l26%2040H52l22%2034H6l22-34H14z%22%2F%3E%3Cpath%20d%3D%22M130%2040l18%2028h-9l15%2024h-48l15-24h-9z%22%2F%3E%3Cpath%20d%3D%22M215%200l30%2046h-15l25%2040h-80l25-40h-15z%22%2F%3E%3Cpath%20d%3D%22M310%2030l22%2034h-11l18%2028h-58l18-28h-11z%22%2F%3E%3Cpath%20d%3D%22M0%2084h360v36H0z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x 0 100%/360px 120px;animation:pasa 16s linear infinite}
+.pinos.lejos{bottom:58px;height:110px;background:#5B2F66;opacity:.75;animation-duration:34s}
+.caravana{position:absolute;left:50%;bottom:22px;width:min(620px,94%);transform:translateX(-50%);overflow:visible}
+.paso{animation:paso .8s ease-in-out var(--d) infinite}
+.pata{transform-origin:var(--o);animation:pata 1.6s ease-in-out infinite}.pata.b{animation-delay:-.8s}
+@keyframes corona{50%{transform:translateY(-3px) rotate(-10deg)}}
+@keyframes titila{50%{opacity:.2;transform:scale(.6)}}
+@keyframes guia{50%{transform:scale(1.14) rotate(8deg)}}
+@keyframes asoma{0%,100%{transform:translate(var(--x),16px) rotate(var(--g))}50%{transform:translate(var(--x),-6px) rotate(var(--g))}}
+@keyframes pasa{to{transform:translateX(-360px)}}
+@keyframes paso{50%{transform:translateY(-4px)}}
+@keyframes pata{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
+@media(max-width:900px){.reyes-grid{grid-template-columns:1fr;padding:34px 24px 0;gap:20px;text-align:center}.reyes-caja{margin-bottom:48px;border-radius:24px}.guia{width:54px;right:14px;top:14px}.zapato{height:260px;max-width:290px}.zapato img{width:80px;left:34px;bottom:50px}.camino{height:165px}.reyes-txt .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.reyes-caja *,.franja-reyes b{animation:none!important}.zapato img{transform:translateX(var(--x)) rotate(var(--g))}}
